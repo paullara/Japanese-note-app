@@ -10,8 +10,8 @@ export default function Navbar() {
           <Image
             src="/morija.svg"
             alt="MORIJA Logo"
-            width={45}
-            height={45}
+            width={40}
+            height={40}
             priority
             className="w-full h-full object-cover"
           />
