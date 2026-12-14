@@ -18,14 +18,17 @@ enum Role {
 }
 
 model User {
-  id            String    @id @default(cuid())
+  id            String       @id @default(cuid())
   name          String?
-  email         String?
+  email         String?      @unique
   emailVerified DateTime?
   image         String?
-  role          Role      @default(USER)
+  role          Role         @default(USER)
   accounts      Account[]
   sessions      Session[]
+  vocabularies  Vocabulary[]
+  grammar       Grammar[]
+  sentences     Sentence[]
 }
 
 model Account {
@@ -52,4 +55,98 @@ model Session {
   userId       String?
 
   @@index([userId])
+}
+
+model Vocabulary {
+  id     String @id @default(cuid())
+  userId String
+
+  kanji        String?
+  kana         String
+  romaji       String?
+  meaning      String
+  partOfSpeech String?
+  jlptLevel    String?
+
+  notes      String?
+  isFavorite Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sentences SentenceVocabulary[]
+
+  @@index([userId])
+  @@index([userId, kana])
+}
+
+model Grammar {
+  id     String @id @default(cuid())
+  userId String
+
+  pattern     String
+  meaning     String
+  explanation String
+  formation   String?
+  jlptLevel   String?
+
+  notes      String?
+  isFavorite Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sentences SentenceGrammar[]
+
+  @@index([userId])
+  @@index([userId, jlptLevel])
+}
+
+model Sentence {
+  id     String @id @default(cuid())
+  userId String
+
+  japanese    String
+  kana        String?
+  romaji      String?
+  translation String
+
+  notes      String?
+  isFavorite Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  vocabulary SentenceVocabulary[]
+  grammar    SentenceGrammar[]
+
+  @@index([userId])
+}
+
+model SentenceGrammar {
+  sentenceId String
+  grammarId  String
+
+  sentence Sentence @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  grammar  Grammar  @relation(fields: [grammarId], references: [id], onDelete: Cascade)
+
+  @@id([sentenceId, grammarId])
+  @@index([grammarId])
+}
+
+model SentenceVocabulary {
+  sentenceId   String
+  vocabularyId String
+
+  sentence   Sentence   @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  vocabulary Vocabulary @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
+
+  @@id([sentenceId, vocabularyId])
+  @@index([vocabularyId])
 }

@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Morija - Japanese Learning Companion
 
-## Getting Started
+A personal japanese learning application designed to help learners organize vocabulary, understand grammar, and practice their own japanese sentences.
 
-First, run the development server:
+About the Project
+Morija is japanese learning companion that helps learners to keep track wwwwwwwwwhat they learn through studying, reading, watching japanese content, and practicing conversations.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Instead of keeping vocabulary and grammar notes scattered accross different places, Morija Provides a centralized space where learners can save, organize review, and apply their knowledge.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The goal is to make Japanese learning more organized, practical, and enjoyable.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Vocabulary Collection
+   Save and organize Japanese vocabulary in one place. - Store kanji, hiragana, romaji, and english meanings. - Add example sentences for better understanding. - Keep track of newly learned words.
+2. Grammar Collection
+   Build your own personal Japanese grammar reference. - Save grammar patterns and explanations. - Organize particles, verb conjugations, and sentence structures. - Include examples to understand how grammar works in context.
+3. Sentence Builder
+   Put your knowledge into practice by creating your own japanase sentences. - Build sentences using your saved vocabulary. - Apply grammar patterns you've learned. - Practice Japanese sentence construction.
 
-## Learn More
+Tech Stack
+Frontend: NextJs, ReactJS, TailwindCss
+Authentication: OAuthjs
+Database: PostgresSql
+ORM: Prisma
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project Goals
+Morija is being developed with the following goals in mind: - Create a personal space for storing Japanese learning materials. - Encourage consistent vocabulary and grammar practice. - Help learners apply what they learn through sentence construction. - Make reviewing previously learned easier.
