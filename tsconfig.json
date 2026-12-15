@@ -28,7 +28,8 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     "**/*.ts",
-    "**/*.tsx"
+    "**/*.tsx",
+    "modules/vocabulary/data/vocabulary.repository.js"
   ],
   "exclude": ["node_modules"]
 }
