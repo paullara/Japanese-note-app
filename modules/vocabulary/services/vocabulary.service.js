@@ -76,3 +76,62 @@ function prepareVocabularyData(data, isUpdate = false) {
     return prepared;
   }
 }
+
+export const vocabularyService = {
+  async getAll(userId, options = {}) {
+    const page = Math.max(1, Number(options.page) || 1);
+    const pageSize = Math.min(100, Math.max(1, Number(options.pageSize) || 20));
+
+    const { page: ignorePage, pageSize: ignorePageSize, ...filters } = options;
+
+    const skip = (page - 1) * pageSize;
+
+    const [vocabulary, total] = await Promise.all([
+      vocabularyRepository.finaAll(userId, {
+        ...filters,
+        skip,
+        take: pageSize,
+      }),
+      vocabularyRepository.count(userId, filters),
+    ]);
+
+    return {
+      vocabulary,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    };
+  },
+
+  async getById(userId, id) {
+    return vocabularyRepository.findById(userId, id);
+  },
+
+  async create(userId, data) {
+    const preparedData = prepareVocabularyData(data);
+
+    return vocabularyRepository.create(userId, preparedData);
+    s;
+  },
+
+  async update(userId, id, data) {
+    const preparedData = prepareVocabularyData(data, true);
+
+    return vocabularyRepository.update(userId, id, preparedData);
+  },
+
+  async delete(userId, id) {
+    return vocabularyRepository.delete(userId, id);
+  },
+
+  async setFavorite(userId, id, isFavorite) {
+    if (typeof isFavorite !== "boolean") {
+      throw new Error("Favorite status must be a boolean");
+    }
+
+    return vocabularyRepository.setFavorite(userId, id, isFavorite);
+  },
+};
