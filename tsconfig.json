@@ -29,7 +29,8 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx",
-    "modules/vocabulary/data/vocabulary.repository.js"
+    "modules/vocabulary/data/vocabulary.repository.js",
+    "modules/vocabulary/services/vocabulary.service.js"
   ],
   "exclude": ["node_modules"]
 }
