@@ -28,7 +28,7 @@ export const updateVocabularySchema = z
     "Provide at least one field to update",
   );
 
-export const vocabularySchema = z.object({
+export const vocabularyIdSchema = z.object({
   id: z.string().min(1, "Vocabulary ID is required"),
 });
 
