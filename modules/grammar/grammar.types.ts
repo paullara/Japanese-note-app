@@ -1,5 +1,5 @@
 export type GrammarCreateData = {
-  patterm: string;
+  pattern: string;
   meaning: string;
   explanation: string;
   formation?: string | null;

@@ -50,4 +50,40 @@ export const grammarRepository = {
       where: buildWhere(userId, filters),
     });
   },
+
+  async findById(userId: string, id: string) {
+    return prisma.grammar.findFirst({
+      where: { id: userId },
+    });
+  },
+
+  async create(userId: string, data: GrammarCreateData) {
+    return prisma.grammar.create({
+      data: {
+        ...data,
+        userId,
+      },
+    });
+  },
+
+  async update(userId: string, id: string, data: GrammarUpdateData) {
+    const result = await prisma.grammar.updateMany({
+      where: { id, userId },
+      data,
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.findById(userId, id);
+  },
+
+  async delete(userId: string, id: string) {
+    const result = await prisma.grammar.deleteMany({
+      where: { id, userId },
+    });
+
+    return result.count > 0;
+  },
 };
