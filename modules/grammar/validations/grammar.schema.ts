@@ -35,3 +35,8 @@ export const grammarIdSchema = z.object({
   id: z.string().min(1, "Grammar ID is required."),
   isFavorite: z.boolean(),
 });
+
+export const favoriteGrammarSchema = z.object({
+  id: z.string().min(1, "Grammar ID is required."),
+  isFavorite: z.boolean(),
+});
