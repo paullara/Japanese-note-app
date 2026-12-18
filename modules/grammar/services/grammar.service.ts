@@ -1,0 +1,62 @@
+import { grammarRepository } from "@/modules/grammar/data/grammar.repository";
+
+import type {
+  GrammarCreateData,
+  GrammarUpdateData,
+  GrammarFilters,
+} from "@/modules/grammar/grammar.types";
+
+function normalizeOptionalText(
+  value: string | null | undefined,
+): string | null | undefined {
+  if (value === undefined || value === null) {
+    return value;
+  }
+  return value.trim() || null;
+}
+
+function prepareCreateData(data: GrammarCreateData): GrammarCreateData {
+  return {
+    ...data,
+    pattern: data.pattern.trim(),
+    meaning: data.meaning.trim(),
+    explanation: data.explanation.trim(),
+    formation: normalizeOptionalText(data.formation),
+    jlptLevel: normalizeOptionalText(data.formation),
+    notes: normalizeOptionalText(data.notes),
+  };
+}
+
+function prepareUpdateData(data: GrammarUpdateData): GrammarUpdateData {
+  const prepared: GrammarUpdateData = {};
+
+  if (data.pattern !== undefined) {
+    prepared.pattern = data.pattern.trim();
+  }
+
+  if (data.meaning !== undefined) {
+    prepared.meaning = data.meaning.trim();
+  }
+
+  if (data.explanation !== undefined) {
+    prepared.explanation = data.explanation.trim();
+  }
+
+  if (data.formation !== undefined) {
+    prepared.formation = normalizeOptionalText(data.formation);
+  }
+
+  if (data.jlptLevel !== undefined) {
+    prepared.jlptLevel = normalizeOptionalText(data.jlptLevel);
+  }
+
+  if (data.notes !== undefined) {
+    prepared.notes = normalizeOptionalText(data.notes);
+  }
+
+  if (data.isFavorite !== undefined) {
+    prepared.isFavorite = data.isFavorite;
+  }
+
+  return prepared;
+}
