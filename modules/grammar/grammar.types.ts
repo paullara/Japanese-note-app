@@ -8,7 +8,7 @@ export type GrammarCreateData = {
   isFavorite?: boolean;
 };
 
-export type GrammarTypeData = Partial<GrammarCreateData>;
+export type GrammarUpdateData = Partial<GrammarCreateData>;
 
 export type GrammarFilters = {
   page?: number;
